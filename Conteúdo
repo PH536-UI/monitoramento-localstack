@@ -1,0 +1,18 @@
+# Monitoramento com LocalStack
+
+Este projeto implementa uma infraestrutura de monitoramento utilizando **Prometheus** para coleta de métricas e **Grafana** para visualização. O objetivo é monitorar a saúde de serviços rodando em containers Docker.
+
+## Como utilizar
+
+1. Certifique-se de ter o Docker e o Docker Compose instalados.
+2. Clone este repositório: 
+   `git clone git@github.com:PH536-UI/monitoramento-localstack.git`
+3. Na pasta do projeto, inicie os containers: 
+   `docker-compose up -d`
+4. Acesse o Grafana no seu navegador (geralmente em `http://localhost:3000`).
+5. Configure o Prometheus como sua "Data Source" (URL: `http://prometheus:9090`) e comece a criar seus dashboards.
+
+## Tecnologias
+- Docker
+- Prometheus
+- Grafana

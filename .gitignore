@@ -1,0 +1,7 @@
+# Ignorar pastas de dados do Docker/Prometheus/Grafana
+data/
+prometheus_data/
+grafana_data/
+# Ignorar pastas de sistema
+.DS_Store
+node_modules/

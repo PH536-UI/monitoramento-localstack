@@ -1,0 +1,32 @@
+services:
+  floci-engine:
+    image: floci/floci:latest
+    container_name: floci-engine
+    ports:
+      - "4566:4566"
+    networks:
+      - monitoramento_net
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    ports:
+      - "9091:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    networks:
+      - monitoramento_net
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    networks:
+      - monitoramento_net
+
+networks:
+  monitoramento_net:
+    driver: bridge
